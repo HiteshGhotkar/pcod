@@ -1923,6 +1923,7 @@ const periodProducts = [
     category: "Period care",
     price: 499,
     desc: "Washable absorbent underwear; choose correct size and care instructions.",
+    img:"https://m.media-amazon.com/images/I/61NxTLPpQ+L._SL1500_.jpg"
   },
   {
     id: 2,
@@ -1930,6 +1931,7 @@ const periodProducts = [
     category: "Disposable care",
     price: 120,
     desc: "Pack of pads. Change regularly and choose fragrance-free if sensitive.",
+    img:"https://tse1.mm.bing.net/th/id/OIP.KwE3RSD3Z75y52bp6mIkpwHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
   },
   {
     id: 3,
@@ -1937,6 +1939,7 @@ const periodProducts = [
     category: "Reusable care",
     price: 299,
     desc: "Reusable option; follow manufacturer cleaning and sizing instructions.",
+    img:"https://cdn01.pharmeasy.in/dam/products_otc/K58148/sanfe-reusable-menstrual-cup-with-no-rashes-leakage-or-odor-premium-design-for-women-large-2-1641790059.jpg"
   },
   {
     id: 4,
@@ -1944,6 +1947,7 @@ const periodProducts = [
     category: "Comfort & relief",
     price: 399,
     desc: "For external warmth and comfort. Avoid excessive heat and do not sleep on it.",
+    img:"https://tse4.mm.bing.net/th/id/OIP.cx1HE7jJr6ZRJQZ9EyjAfQHaIG?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
   },
   {
     id: 5,
@@ -1951,6 +1955,7 @@ const periodProducts = [
     category: "Period hygiene",
     price: 99,
     desc: "Discreet disposal bags for used disposable products.",
+    img:"https://th.bing.com/th?id=OIF.Mxr50tzN61%2b4HH3rXjRObQ&r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
   },
   {
     id: 6,
@@ -1958,6 +1963,7 @@ const periodProducts = [
     category: "Hygiene",
     price: 149,
     desc: "External use only; plain water is often sufficient. Avoid internal washing.",
+    img:"https://cdn-prd-02.pnp.co.za/sys-master/images/h0e/h21/11121617240094/silo-product-image-v2-16Mar2023-181608-6009709570047-Straight_on-113358-3504_515Wx515H"
   },
 ];
 function PeriodProducts() {
@@ -1996,26 +2002,36 @@ function PeriodProducts() {
         ))}
       </div>
       <div className="product-grid">
-        {items.map((p) => (
-          <Card className="product-card" key={p.id}>
-            <div className="product-art">
-              <ShoppingBag size={34} />
-            </div>
-            <span className="mini-badge">{p.category}</span>
-            <h3>{p.name}</h3>
-            <p className="muted">{p.desc}</p>
-            <div className="product-buy">
-              <b>₹{p.price}</b>
-              <button
-                className="btn primary"
-                onClick={() => setCart((c) => [...c, p.id])}
-              >
-                <Plus size={15} /> Add
-              </button>
-            </div>
-          </Card>
-        ))}
+  {items.map((p) => (
+    <Card className="product-card" key={p.id}>
+      <div className="product-art">
+        <img
+          src={p.img}
+          alt={p.name}
+          className="product-image"
+          loading="lazy"
+          onError={(e) => {
+            e.currentTarget.style.display = "none";
+          }}
+        />
       </div>
+
+      <span className="mini-badge">{p.category}</span>
+      <h3>{p.name}</h3>
+      <p className="muted">{p.desc}</p>
+
+      <div className="product-buy">
+        <b>₹{p.price}</b>
+        <button
+          className="btn primary"
+          onClick={() => setCart((c) => [...c, p.id])}
+        >
+          <Plus size={15} /> Add
+        </button>
+      </div>
+    </Card>
+  ))}
+</div>
       <Card>
         <h3>Delivery information</h3>
         <p className="muted">
